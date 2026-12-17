@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyvy – Personal Website</title>
+<meta name="description" content="Vyvy – Live hàng ngày trên TikTok. Theo dõi, kết nối và ủng hộ Vyvy.">
+<meta property="og:title" content="Vyvy – Personal Website">
+<meta property="og:description" content="Live 20h hàng ngày trên TikTok ✨">
+<meta property="og:image" content="images/avatar.jpg">
+<link rel="icon" href="images/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5c93;--pink2:#ffb3cd;--bg:#fff0f5;--card:#ffffff;--ink:#2b1520;--mute:#7a5866}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 20% 0%,#ffc6da 0,transparent 70%),radial-gradient(50% 40% at 100% 30%,#ffd9b8 0,transparent 70%),radial-gradient(60% 50% at 0% 100%,#e6d4ff 0,transparent 70%)}
+main{max-width:520px;margin:0 auto;padding:40px 16px 24px}
+h2{font-size:20px;margin:0 0 14px;text-align:center}
+.card{background:var(--card);border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px -12px #ff5c9355}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ===== HỒ SƠ ===== -->
+<style>
+.hero{text-align:center;padding-top:8px}
+.ava{width:132px;height:132px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 0 0 4px var(--pink2),0 12px 30px -8px #ff5c9380;background:linear-gradient(135deg,var(--pink2),#e6d4ff)}
+.hero h1{font-size:40px;line-height:1.05;margin:16px 0 6px;font-weight:800}
+.hero p{margin:0;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff3b6b;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<section class="hero">
+  <img class="ava" src="images/avatar.jpg" alt="Ảnh đại diện Vyvy" onerror="this.removeAttribute('src')">
+  <h1>Vyvy</h1>
+  <p>Xin chào cả nhà yêu của Vyvy 💗</p>
+  <div class="live"><span class="dot"></span>Live 20h hàng ngày trên TikTok</div>
+</section>
+
+<!-- ===== LIÊN KẾT MẠNG XÃ HỘI ===== -->
+<style>
+.links{display:grid;gap:12px;margin:28px 0 18px}
+.links a{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:58px;border-radius:18px;background:#fff;text-decoration:none;font-weight:600;box-shadow:0 6px 18px -10px #ff5c9366;transition:transform .15s,box-shadow .15s}
+.links a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px #ff5c9388}
+.links svg{width:26px;height:26px;flex:none}
+.links span{flex:1}
+.links small{color:var(--mute);font-weight:400}
+</style>
+<nav class="links" id="links"></nav>
+
+<!-- ===== ỦNG HỘ ===== -->
+<style>
+.qr{display:block;width:260px;max-width:100%;height:auto;margin:0 auto 14px;border-radius:20px}
+.bank{text-align:center;margin-bottom:16px}
+.bank b{font-size:20px;letter-spacing:.5px}
+.bank div{color:var(--mute);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px;border:0;border-radius:14px;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;background:var(--pink);color:#fff;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--pink2)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.thanks{text-align:center;margin:16px 0 0;color:var(--mute)}
+.tabs{display:flex;gap:6px;padding:5px;margin:0 auto 16px;max-width:280px;background:#fff0f5;border-radius:99px}
+.tab{flex:1;min-height:44px;border:0;border-radius:99px;background:none;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--pink);color:#fff}
+</style>
+<section class="card">
+  <h2>Ủng hộ Vyvy</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-pay="bank" role="tab">MB Bank</button>
+    <button class="tab" data-pay="momo" role="tab">Momo</button>
+  </div>
+  <div class="pay" id="pay-bank">
+    <img class="qr" src="images/qr-bank.png" alt="Mã QR chuyển khoản MB Bank">
+    <div class="bank">
+      <div>Ngân hàng MB Bank</div>
+      <b>025252020</b>
+      <div>NGUYEN THI HUYEN</div>
+    </div>
+    <div class="row">
+      <button class="btn alt" data-copy="025252020">Sao chép STK</button>
+      <a class="btn alt" href="images/qr-bank.png" download>Tải mã QR</a>
+    </div>
+  </div>
+  <div class="pay" id="pay-momo" hidden>
+    <img class="qr" src="images/qr-momo.png" alt="Mã QR Momo">
+    <div class="bank">
+      <div>Ví Momo</div>
+      <b>NGUYEN THI HUYEN</b>
+      <div>Quét bằng app Momo hoặc app ngân hàng bất kỳ</div>
+    </div>
+    <div class="row">
+      <a class="btn alt" href="images/qr-momo.png" download>Tải mã QR</a>
+    </div>
+  </div>
+  <p class="thanks">Vyvy cảm ơn mọi người nhiều lắm :3</p>
+</section>
+
+<!-- ===== ẢNH ===== -->
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gal button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;background:linear-gradient(135deg,var(--pink2),#e6d4ff)}
+.gal .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;border-radius:18px;position:relative}
+.gal .big img{position:absolute;inset:0}
+.gal .sq{aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal button:hover img{transform:scale(1.06)}
+.gal+.gal{margin-top:8px}
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:20px 60px;z-index:9}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:88vh;border-radius:12px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff9;font-size:24px;cursor:pointer}
+.prev{left:10px}.next{right:10px}
+.cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+</style>
+<section class="card">
+  <div class="gal" id="gal1"></div>
+  <div class="gal" id="gal2"></div>
+  <div class="gal" id="gal3"></div>
+</section>
+<div class="lb" id="lb"><button class="x" aria-label="Đóng">×</button><button class="nav prev" aria-label="Ảnh trước">‹</button><img alt=""><button class="nav next" aria-label="Ảnh sau">›</button><div class="cnt"></div></div>
+
+<!-- ===== CHIA SẺ ===== -->
+<style>
+#shareqr{display:flex;justify-content:center;margin:0 auto 14px}
+#shareqr img,#shareqr canvas{border-radius:12px;border:8px solid #fff;box-shadow:0 0 0 2px var(--pink2)}
+.url{display:flex;gap:8px}
+.url input{flex:1;min-height:48px;padding:0 14px;border:2px solid var(--pink2);border-radius:14px;font:16px "Be Vietnam Pro",sans-serif;background:#fff8fb;color:var(--ink)}
+.url .btn{width:auto;padding:0 18px}
+</style>
+<section class="card">
+  <h2>Chia sẻ Bio Link này</h2>
+  <div id="shareqr"></div>
+  <div class="url">
+    <input id="u" value="https://vyvy.site" readonly aria-label="Đường dẫn">
+    <button class="btn" data-copy="https://vyvy.site">Copy</button>
+  </div>
+</section>
+
+<!-- ===== NHẠC NỀN + FOOTER ===== -->
+<style>
+.music{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px -6px #ff5c93aa;z-index:5}
+.music.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:transform .25s;z-index:10}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+</style>
+<audio id="bgm" src="music/bgm.mp3" loop preload="none"></audio>
+<button class="music" id="mbtn" aria-label="Bật/tắt nhạc nền">♪</button>
+<footer>Made with 💗 by Vyvy · © Vyvy 2026</footer>
+<div class="toast" id="toast">Đã sao chép!</div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ====== SỬA THÔNG TIN CỦA BẠN Ở ĐÂY ====== */
+const LINKS = [
+  {name:"TikTok", note:"@vyvy.wr", url:"https://www.tiktok.com/@vyvy.wr", icon:"tiktok", color:"#000"},
+  {name:"Facebook", note:"vyvy.wr", url:"https://www.facebook.com/vyvy.wr/", icon:"facebook", color:"#1877f2"},
+  {name:"Instagram", note:"@xxw.zzz", url:"https://www.instagram.com/xxw.zzz", icon:"instagram", color:"#e1306c"},
+  {name:"Discord", note:"Vào server chơi cùng", url:"https://discord.gg/k9BAf5tmRG", icon:"discord", color:"#5865f2"},
+  {name:"Email", note:"nhwin2k@gmail.com", url:"mailto:nhwin2k@gmail.com", icon:"mail", color:"#ff5c93"}
+];
+// Album: mỗi nhóm là một khối. cls: "big" = ảnh lớn, "sq" = ảnh vuông. pos = phần ảnh được giữ khi cắt
+const ALBUM = [
+  ["gal1", [{f:"photo1.jpg",cls:"big",pos:"50% 30%"},{f:"photo2.jpg",pos:"50% 45%"},{f:"photo3.jpg",pos:"50% 35%"}]],
+  ["gal2", [{f:"photo4.jpg",cls:"sq",pos:"60% 50%"},{f:"photo5.jpg",cls:"sq",pos:"55% 50%"},{f:"photo6.jpg",cls:"sq",pos:"50% 50%"}]],
+  ["gal3", [{f:"photo7.jpg",pos:"50% 30%"},{f:"photo8.jpg",pos:"55% 28%"},{f:"photo9.jpg",pos:"50% 40%"}]]
+];
+const SITE = "https://vyvy.site";
+/* ========================================= */
+
+const ICONS = {
+  tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>',
+  facebook:'<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.6c0-.4.3-.6.6-.6z"/>',
+  instagram:'<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/>',
+  youtube:'<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+  discord:'<path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.4 16.4 0 0 0-4.1 1.3A17 17 0 0 0 1.8 17a16.6 16.6 0 0 0 5 2.6l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 10.8 0l.4.3-1.7.8 1.1 1.7a16.5 16.5 0 0 0 5-2.6 17 17 0 0 0-2.9-11.7zM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/>',
+  mail:'<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4 7.3V17h16V7.3zm0-2.3L19.2 7H4.8z"/>'
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('links').innerHTML = LINKS.map(l =>
+  `<a href="${esc(l.url)}" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" fill="${esc(l.color)}" aria-hidden="true">${ICONS[l.icon]||''}</svg>
+     <span>${esc(l.name)}<br><small>${esc(l.note)}</small></span>›</a>`).join('');
+
+const ALL = ALBUM.flatMap(g => g[1]);
+let n = 0;
+ALBUM.forEach(([id, list]) => {
+  document.getElementById(id).innerHTML = list.map(p => {
+    const i = n++;
+    return `<button class="${p.cls||''}" data-i="${i}" aria-label="Xem ảnh ${i+1}">
+      <img src="images/${esc(p.f)}" alt="Ảnh Vyvy ${i+1}" loading="lazy" style="object-position:${esc(p.pos||'50% 50%')}" onerror="this.remove()"></button>`;
+  }).join('');
+});
+
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cnt = lb.querySelector('.cnt');
+let cur = 0;
+const show = i => { cur = (i + ALL.length) % ALL.length; lbImg.src = 'images/' + ALL[cur].f; cnt.textContent = (cur+1) + ' / ' + ALL.length; lb.classList.add('on'); };
+document.querySelectorAll('.gal').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) show(+b.dataset.i);
+}));
+lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(cur-1); });
+lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(cur+1); });
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) lb.classList.remove('on'); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lb.classList.remove('on');
+  if (e.key === 'ArrowLeft') show(cur-1);
+  if (e.key === 'ArrowRight') show(cur+1);
+});
+let sx = 0;
+lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+
+const toast = document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = 'Đã sao chép!'; }
+  catch { toast.textContent = 'Không sao chép được, hãy bôi đen để copy'; }
+  toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
+}));
+
+try { new QRCode(document.getElementById('shareqr'), {text: SITE, width: 170, height: 170, colorDark: '#2b1520'}); } catch {}
+
+const bgm = document.getElementById('bgm'), mbtn = document.getElementById('mbtn');
+mbtn.addEventListener('click', () => {
+  if (bgm.paused) bgm.play().then(() => mbtn.classList.add('on')).catch(() => {});
+  else { bgm.pause(); mbtn.classList.remove('on'); }
+});
+}
+</script>
+</body>
+</html>
