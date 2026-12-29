@@ -69,6 +69,8 @@ a{color:inherit}
 .tabs{display:flex;gap:6px;padding:5px;margin:0 auto 16px;max-width:280px;background:#fff0f5;border-radius:99px}
 .tab{flex:1;min-height:44px;border:0;border-radius:99px;background:none;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--mute);cursor:pointer}
 .tab.on{background:var(--pink);color:#fff}
+.ppqr{display:flex;justify-content:center;margin:0 auto 14px}
+.ppqr img,.ppqr canvas{border-radius:12px;border:8px solid #fff;box-shadow:0 0 0 2px var(--pink2)}
 </style>
 <!-- ===== BOOK DUO ===== -->
 <style>
@@ -82,7 +84,7 @@ a{color:inherit}
 <section class="card duo">
   <h2>Book Duo cùng Vyvy</h2>
   <div class="price">80k<small>/giờ</small></div>
-  <p>Nhắn Vyvy để hẹn giờ, chuyển khoản qua MB Bank hoặc Momo ở phần bên dưới</p>
+  <p>Nhắn Vyvy để hẹn giờ, chuyển khoản qua MB Bank hoặc PayPal ở phần bên dưới</p>
   <a class="btn" href="https://www.facebook.com/vyvy.wr/" target="_blank" rel="noopener">Nhắn Fanpage để book</a>
 </section>
 
@@ -90,7 +92,7 @@ a{color:inherit}
   <h2>Ủng hộ Vyvy</h2>
   <div class="tabs" role="tablist">
     <button class="tab on" data-pay="bank" role="tab">MB Bank</button>
-    <button class="tab" data-pay="momo" role="tab">Momo</button>
+    <button class="tab" data-pay="paypal" role="tab">PayPal</button>
   </div>
   <div class="pay" id="pay-bank">
     <img class="qr" src="images/qr-bank.png" alt="Mã QR chuyển khoản MB Bank">
@@ -104,15 +106,16 @@ a{color:inherit}
       <a class="btn alt" href="images/qr-bank.png" download>Tải mã QR</a>
     </div>
   </div>
-  <div class="pay" id="pay-momo" hidden>
-    <img class="qr" src="images/qr-momo.png" alt="Mã QR Momo">
+  <div class="pay" id="pay-paypal" hidden>
+    <div class="ppqr" id="ppqr"></div>
     <div class="bank">
-      <div>Ví Momo</div>
-      <b>NGUYEN THI HUYEN</b>
-      <div>Quét bằng app Momo hoặc app ngân hàng bất kỳ</div>
+      <div>PayPal</div>
+      <b id="ppname"></b>
+      <div>Quét mã hoặc bấm nút để mở PayPal</div>
     </div>
+    <a class="btn" id="pplink" target="_blank" rel="noopener">Mở PayPal</a>
     <div class="row">
-      <a class="btn alt" href="images/qr-momo.png" download>Tải mã QR</a>
+      <button class="btn alt" id="ppcopy">Sao chép link</button>
     </div>
   </div>
   <p class="thanks">Vyvy cảm ơn mọi người nhiều lắm :3</p>
@@ -194,6 +197,8 @@ const ALBUM = [
   ["gal3", [{f:"photo7.jpg",pos:"50% 30%"},{f:"photo8.jpg",pos:"55% 28%"},{f:"photo9.jpg",pos:"50% 40%"}]]
 ];
 const SITE = "https://vyvy.site";
+// Link nhận tiền PayPal, dạng https://paypal.me/tencuaban
+const PAYPAL = "https://paypal.me/vyvywr";
 /* ========================================= */
 
 const ICONS = {
@@ -239,6 +244,16 @@ addEventListener('keydown', e => {
 let sx = 0;
 lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+
+document.getElementById('pplink').href = PAYPAL;
+document.getElementById('ppcopy').dataset.copy = PAYPAL;
+document.getElementById('ppname').textContent = PAYPAL.replace(/^https?:\/\/(www\.)?/, '');
+try { new QRCode(document.getElementById('ppqr'), {text: PAYPAL, width: 220, height: 220, colorDark: '#2b1520'}); } catch {}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.pay').forEach(x => x.hidden = x.id !== 'pay-' + t.dataset.pay);
+}));
 
 const toast = document.getElementById('toast');
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
